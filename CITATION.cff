@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Disproof of Chares's Conjecture on the 3-Dimensional p-Norm Cone"
+message: "If you use this disproof or its verification scripts, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Sonntag
+    given-names: Sebastian
+    email: sebastian.sonntag@tuni.fi
+    affiliation: Tampere University
+version: "v1.0.0"
+date-released: "2026-12-29"
+license: Apache-2.0
+keywords:
+  - self-concordant barriers
+  - p-norm cone
+  - universal barrier
+  - Chares conjecture
+  - interval arithmetic
+references:
+  - type: article
+    title: "Improving the lower bound on the barrier parameter"
+    authors:
+      - family-names: Pirau
+        given-names: Vitali
+      - family-names: Hildebrand
+        given-names: Roland
+    identifiers:
+      - type: other
+        value: "arXiv:2612.13010v1"
