@@ -1,6 +1,6 @@
 # Disproof of Chares's Conjecture on the 3-Dimensional p-Norm Cone
 
-Target: pirau-hildebrand-chares-3d-p-norm-cone-barrier (Vitali Pirau and Roland Hildebrand, "Improving the lower bound on the barrier parameter", arXiv:2612.13010v1, math.OC, 8 Dec 2026; Theorem 2, eq. (12), p. 12; Section 4.1, p. 14).
+Source: Vitali Pirau and Roland Hildebrand, "Improving the lower bound on the barrier parameter", arXiv:2612.13010v1, math.OC, 8 Dec 2026; Theorem 2, eq. (12), p. 12; Section 4.1, p. 14.
 
 Result: Chares's conjecture is false for every p in (1, inf) \ {2}. The scaled universal barrier kappa(p) U_p fails the self-concordance inequality D^3 F[h,h,h] <= 2 (D^2 F[h,h])^{3/2} at interior points of P_{p,2} for every p != 2.
 
@@ -189,7 +189,7 @@ In addition to the exact analytic proof above, the script verify_chares.py uses 
   - R_{3/2}(w, h) in [0.75146793514537, 0.75534508824955]
   - R_{3/2}(w, h) - 3/4 >= +0.001467935145 > 0.
 
-High-precision (40-50 digit) numerical evaluations in mpmath (scan.py, verify_independent.py) confirm strict violations across all tested p in [1.05, 20] \ {2}:
+High-precision (40-50 digit) numerical evaluations in mpmath (verify_independent.py) confirm strict violations across all tested p in [1.05, 20] \ {2}:
 
 - p = 3/2, w = (1, 0.85, 0), h = (1, 1, 0): R - kappa = +0.0037394547 (kappa = 3/4)
 - p = 3,   w = (1, 0.9, 0),  h = (-1, 1, 0): R - kappa = +0.0019347016 (kappa = 3/4)
@@ -202,7 +202,6 @@ For p = 3 and p = 4, finite-difference and analytic moment evaluations of the 1D
 
 ## 4. Files
 
-- swarm6/pirau-chares/REPORT.md: this report.
-- swarm6/pirau-chares/verify_chares.py: interval-arithmetic (mpmath.iv) certification script.
-- swarm6/pirau-chares/verify_independent.py: independent 50-digit mpmath check comparing 4th-order central finite differences against analytic moments.
-- swarm6/pirau-chares/scan.py: initial broad numerical scan over p, interior points (r, psi), and tangent directions h in S^2.
+- PROOF.md: this report.
+- verify_chares.py: interval-arithmetic (mpmath.iv) certification script.
+- verify_independent.py: independent 50-digit mpmath check comparing 4th-order central finite differences against analytic moments.

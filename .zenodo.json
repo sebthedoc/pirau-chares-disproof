@@ -1,0 +1,29 @@
+{
+  "title": "Disproof of Chares's Conjecture on the 3-Dimensional p-Norm Cone",
+  "upload_type": "software",
+  "version": "v1.0.0",
+  "publication_date": "2026-12-29",
+  "description": "An analytic disproof for all p in (1, inf) \\ {2} and interval-arithmetic certification refuting Chares's conjecture on the 3-dimensional p-norm cone P_{p,2} (arXiv:2612.13010v1, Section 4.1), including a mathematical report, an independent audit, an mpmath.iv interval-arithmetic certification script, and an independent 50-digit mpmath finite-difference check.",
+  "creators": [
+    {
+      "name": "Sonntag, Sebastian",
+      "affiliation": "Tampere University"
+    }
+  ],
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "keywords": [
+    "self-concordant barriers",
+    "p-norm cone",
+    "universal barrier",
+    "Chares conjecture",
+    "interval arithmetic"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2612.13010v1",
+      "relation": "cites",
+      "scheme": "arxiv"
+    }
+  ]
+}

@@ -8,10 +8,10 @@ error bound:
 on a graded/uniform partition of [0, 1 - tail_delta], plus a rigorous closed-form
 bound on [1 - tail_delta, 1].
 
-Certifies:
-  1. p = 3/2 (q = 3),   kappa = 3/4, w = (5, 4, 0),  h = (1, 1, 0):  R_p(w, h) > 3/4.
-  2. p = 3   (q = 3/2), kappa = 3/4, w = (10, 9, 0), h = (-1, 1, 0): R_p(w, h) > 3/4.
-  3. p = 4   (q = 4/3), kappa = 4/5, w = (10, 9, 0), h = (-1, 1, 0): R_p(w, h) > 4/5.
+At n_left = 2400:
+  1. p = 3/2 (q = 3),   kappa = 3/4, w = (5, 4, 0),  h = (1, 1, 0):  CERTIFIED (R_p(w, h) > 3/4).
+  2. p = 3   (q = 3/2), kappa = 3/4, w = (10, 9, 0), h = (-1, 1, 0): INCONCLUSIVE (interval straddles 3/4).
+  3. p = 4   (q = 4/3), kappa = 4/5, w = (10, 9, 0), h = (-1, 1, 0): INCONCLUSIVE (interval straddles 4/5).
 """
 import mpmath as mp
 from mpmath import iv

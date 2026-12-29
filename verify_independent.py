@@ -52,8 +52,7 @@ def check_point(p_val, w, h):
     h0, h1, h2 = [mp.mpf(c) for c in h]
     kp = kappa(p)
 
-    # Method 1: Exact analytic differentiation under the 2D->1D integral I_2d_exact!
-    # Wait: let's do both Method 1 (finite diff on U_2d) AND Method 2 (exact analytic moments of I_2d_exact).
+    # Compute both Method 1 (finite differences on U_2d) and Method 2 (exact analytic moments of I_2d_exact).
     eps = mp.mpf('1e-8')
 
     def f(a):
@@ -70,7 +69,7 @@ def check_point(p_val, w, h):
     d3_fd = (fp2 - 2 * fp1 + 2 * fm1 - fm2) / (2 * eps ** 3)
     R_fd = (d3_fd ** 2) / (4 * d2_fd ** 3)
 
-    # Method 2: Analytic differentiation of inner-integrated formula for x2 = 0 (super clean!)
+    # Method 2: Analytic differentiation of inner-integrated formula for x2 = 0.
     # When x2 = 0, h2 = 0:
     #   I(alpha) = int_{-1}^{1} 2 (1 - |u1|^q)^{1/q} / ( (t+a*h0) + (x1+a*h1) u1 )^3 du1
     #            = 4 int_0^1 (1 - u^q)^{1/q} * ( ... ) du  (combining +u and -u)

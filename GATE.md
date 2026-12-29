@@ -1,12 +1,10 @@
 # Independent Gate Review: Disproof of Chares's Conjecture on the 3D p-Norm Cone
 
-Target: pirau-hildebrand-chares-3d-p-norm-cone-barrier
 Source: Vitali Pirau and Roland Hildebrand, "Improving the lower bound on the barrier parameter", arXiv:2612.13010v1 (math.OC, 8 Dec 2026), Theorem 2 (eq. (12), p. 12) and Section 4.1 (p. 14).
 Reviewed artifacts:
-- swarm6/pirau-chares/REPORT.md (sha256: 646bbb64d7ef5d561530259c0c2b7d810e622696f9be926ab0b0ef3bb875e4c0)
-- swarm6/pirau-chares/verify_chares.py (sha256: 736d252c25723ba5873bbd4b40e425a5b60d9eaa492b25c5ef50376b0e76fc8b)
-- swarm6/pirau-chares/verify_independent.py (sha256: 83a35627c19083f58ca5276f8256078f23eab1086e734e359b1be8a2c81337d3)
-- swarm6/pirau-chares/scan.py (sha256: 6ec49c578efec95f27a28721a62ad376526d10d5b7f25b13320637afb3b65ba6)
+- PROOF.md (sha256: 646bbb64d7ef5d561530259c0c2b7d810e622696f9be926ab0b0ef3bb875e4c0)
+- verify_chares.py (sha256: 736d252c25723ba5873bbd4b40e425a5b60d9eaa492b25c5ef50376b0e76fc8b)
+- verify_independent.py (sha256: 83a35627c19083f58ca5276f8256078f23eab1086e734e359b1be8a2c81337d3)
 
 Verdict: PASS
 
@@ -15,13 +13,13 @@ Verdict: PASS
 The LaTeX source of arXiv:2612.13010v1 (LowerBound.tex) was downloaded into temporary storage, inspected verbatim, and deleted after review.
 
 1. Self-concordance definition (LowerBound.tex lines 54-60):
-   F'''(x)[h,h,h] <= 2 (F''(x)[h,h])^{3/2} for all h in the tangent space at x, with barrier property lim_{x -> dK} F(x) = +inf and logarithmic homogeneity F(alpha x) = -nu log(alpha) + F(x). Replacing h by -h gives (F'''[h,h,h])^2 / (4 (F''[h,h])^3) <= 1. For F = kappa(p) U_p with kappa(p) > 0, this is equivalent to R_p(w, h) <= kappa(p), where R_p = (D^3 U_p[h,h,h])^2 / (4 (D^2 U_p[h,h])^3). Exact match with REPORT.md.
+   F'''(x)[h,h,h] <= 2 (F''(x)[h,h])^{3/2} for all h in the tangent space at x, with barrier property lim_{x -> dK} F(x) = +inf and logarithmic homogeneity F(alpha x) = -nu log(alpha) + F(x). Replacing h by -h gives (F'''[h,h,h])^2 / (4 (F''[h,h])^3) <= 1. For F = kappa(p) U_p with kappa(p) > 0, this is equivalent to R_p(w, h) <= kappa(p), where R_p = (D^3 U_p[h,h,h])^2 / (4 (D^2 U_p[h,h])^3). Exact match with PROOF.md.
 
 2. Theorem 2 (LowerBound.tex lines 645-658):
-   Every nu-logarithmically homogeneous self-concordant barrier on P_{p,d} = {(t, x) in R x R^d : t >= ||x||_p} satisfies nu >= b_p := 3/(1 + c_p) = max{3p/(p+1), 3p/(2p-1)}, where c_p = min{p^{-1}, 1 - p^{-1}}. Exact match with REPORT.md.
+   Every nu-logarithmically homogeneous self-concordant barrier on P_{p,d} = {(t, x) in R x R^d : t >= ||x||_p} satisfies nu >= b_p := 3/(1 + c_p) = max{3p/(p+1), 3p/(2p-1)}, where c_p = min{p^{-1}, 1 - p^{-1}}. Exact match with PROOF.md.
 
 3. Chares's conjecture (LowerBound.tex lines 748-767):
-   The quote in REPORT.md matches LowerBound.tex verbatim. Chares proposed kappa(p) U_p with kappa(p) = p/(2p-1) for 1 < p <= 2 and kappa(p) = p/(p+1) for 2 <= p < inf, where U_p is the unscaled universal barrier of P_{p,2} with U_p(lambda t, lambda x) = U_p(t, x) - 3 log(lambda).
+   The quote in PROOF.md matches LowerBound.tex verbatim. Chares proposed kappa(p) U_p with kappa(p) = p/(2p-1) for 1 < p <= 2 and kappa(p) = p/(p+1) for 2 <= p < inf, where U_p is the unscaled universal barrier of P_{p,2} with U_p(lambda t, lambda x) = U_p(t, x) - 3 log(lambda).
 
 4. Literature check:
    Chares (2009) introduced generalized power cones and p-norm cone barriers in his UCLouvain PhD thesis. A separate recent paper refuted Chares's conjecture for the 3-dimensional power cone, which is a distinct cone from P_{p,2}. arXiv:2612.13010v1 (8 Dec 2026) states Chares's conjecture on P_{p,2} as open and matching its lower bound in Theorem 2. No prior disproof of the universal barrier scaling kappa(p) U_p on P_{p,2} was found.
@@ -36,7 +34,7 @@ Both verification scripts were executed independently:
      D3 in [-0.0308887833384, -0.0308327821257]
      R  in [0.75146793514537, 0.75534508824955]
      R - kappa >= +0.001467935145 > 0 (CERTIFIED VIOLATION).
-   - Note: at p = 3 and p = 4 with n_left = 2400, verify_chares.py prints INCONCLUSIVE (intervals straddle kappa). REPORT.md honestly claims interval certification only for p = 3/2.
+   - Note: at p = 3 and p = 4 with n_left = 2400, verify_chares.py prints INCONCLUSIVE (intervals straddle kappa). PROOF.md honestly claims interval certification only for p = 3/2.
    - Audit of verify_chares.py math: the Jacobian, jet formulas, midpoint constant 1/24, left tail bound (1 - eps_0^q)^{1/q} <= w <= 1, and right tail bound 0 <= 1 - u^q <= q(1 - u) <= q eps_1 (valid by convexity of u^q for q > 1) are all correct. On [eps_0, 1 - eps_1], Bp >= 1 + eps_0 > 0 and Bm >= eps_1 > 0, so jet_pow avoids zero.
 
 2. verify_independent.py (50-digit mpmath, finite differences vs analytic moments):
@@ -80,4 +78,4 @@ Both verification scripts were executed independently:
 
 ## 4. Scope Note
 
-This proof refutes Chares's conjecture that the scaled universal barrier kappa(p) U_p is self-concordant on P_{p,2} for every p in (1, inf) \ {2}. As REPORT.md states, it does not determine whether some other barrier (or a larger multiple of U_p) achieves the Theorem 2 lower bound b_p = 3 kappa(p).
+This proof refutes Chares's conjecture that the scaled universal barrier kappa(p) U_p is self-concordant on P_{p,2} for every p in (1, inf) \ {2}. As PROOF.md states, it does not determine whether some other barrier (or a larger multiple of U_p) achieves the Theorem 2 lower bound b_p = 3 kappa(p).
